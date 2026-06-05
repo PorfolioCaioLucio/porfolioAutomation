@@ -1,0 +1,47 @@
+{
+  "name": "challenge1b-optimized",
+  "version": "1.0.0",
+  "description": "Challenge1B optimizado con sistema de reportes centralizado",
+  "main": "index.js",
+  "scripts": {
+    "test:bdd": "npm run clean-reports && cucumber-js --require-module ts-node/register --require steps/**/*.ts --require hooks.ts --format json:reports/cucumber-temp.json --format summary --format progress",
+    "test:bdd:compiled": "npm run test:bdd && npm run generate-report",
+    "generate-report": "node scripts/generate-html-report.js",
+    "test:playwright": "playwright test",
+    "clean-reports": "node scripts/clean-reports.js",
+    "pretest": "npm run clean-reports"
+  },
+  "keywords": [
+    "automation",
+    "testing",
+    "cucumber",
+    "playwright",
+    "typescript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cucumber-html-reporter": "^7.1.4"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  },
+  "cucumber": {
+    "stepDefinitions": [
+      "steps/**/*.ts"
+    ],
+    "require": [
+      "ts-node/register"
+    ],
+    "formatOptions": {
+      "snippetInterface": "async-await"
+    }
+  },
+  "directories": {
+    "test": "tests"
+  }
+}
