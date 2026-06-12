@@ -50,9 +50,6 @@ When('I enter {string} in password field', async function (this: CustomWorld, pa
   await this.loginPage.enterPassword(pass);
 });
 
-//When('I click "Log in" button', async function (this: CustomWorld) {
-//  await this.loginPage.clickLoginButton();
-//});
 
 Then('I should be redirected to account dashboard', async function (this: CustomWorld) {
   await this.loginPage.verifyWelcomeMessage(defaultUsername);
