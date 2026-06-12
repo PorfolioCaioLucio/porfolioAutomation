@@ -53,7 +53,7 @@ export class ShoppingCartPage extends BasePage {
 
   async verifyConfirmationMessage(): Promise<void> {
     await this.confirmationAlert.waitFor({ state: 'visible', timeout: 5000 });
-    const pattern = /".*" has been added to your cart/;
+    const pattern = /[“"](.+)[”"] has been added to your cart/;
     await expect(this.confirmationAlert).toContainText(pattern);
   }
 

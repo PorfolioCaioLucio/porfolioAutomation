@@ -1,42 +1,33 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ES2020",
     "module": "commonjs",
-    "lib": ["ES2022"],
-    "outDir": "./temp", // Usar carpeta temporal en lugar de dist/
-    "rootDir": "./",
-    "strict": true,
+    "lib": ["ES2020"],
+    "moduleResolution": "node",
     "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
-    "declaration": false,
-    "sourceMap": false,
-    "removeComments": true,
-    "noImplicitAny": true,
-    "strictNullChecks": true,
-    "strictFunctionTypes": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true,
-    "moduleResolution": "node",
-    "allowSyntheticDefaultImports": true,
+    "declaration": true,
+    "outDir": "./dist",
+    "rootDir": "./",
+    "sourceMap": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
+    "types": ["node", "@cucumber/cucumber", "@playwright/test"],
     "typeRoots": [
       "./node_modules/@types"
     ]
   },
   "include": [
-    "steps/**/*.ts",
-    "pages/**/*.ts",
-    "utils/**/*.ts",
-    "tests/**/*.ts",
-    "*.ts"
+    "**/*.ts",
+    "features/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "reports",
-    "temp", // Excluir carpeta temporal
-    "scripts"
+    "dist",
+    ".coda"
   ]
 }
