@@ -8,8 +8,8 @@ Feature: User Login
   Scenario: Successful login with username
     Given I navigate to "sdetunicorns" page on 
     And I am on the login tab
-    When I enter "CaioLucio" in username field
-    And I enter "fzk7Ndu2YFTAwY4" in password field
+    When I enter my configured username
+    And I enter my configured password
     And I click "Log in" button
     Then I should be redirected to account dashboard
     And I should see welcome message
@@ -19,8 +19,8 @@ Feature: User Login
   Scenario: Successful login with email
     Given I navigate to "My Account" page
     And I am on the login tab
-    When I enter "caio.kronbauer@globant.com" in username field
-    And I enter "fzk7Ndu2YFTAwY4" in password field
+    When I enter my configured email
+    And I enter my configured email password
     And I click "Log in" button
     Then I should be redirected to account dashboard
     And I should see welcome message

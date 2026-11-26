@@ -4,12 +4,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Carpetas temporales (evitar reportes duplicados)
+# Temporary folders (avoid duplicate reports)
 temp/
 *.tmp
 *.temp
 
-# Reportes (solo permitir reports/html)
+# Reports (only allow reports/html) 
 playwright-report/
 test-results/
 dist/
@@ -25,12 +25,13 @@ reports/videos/
 logs/
 *.log
 
-# Environment variables
+# Environment 
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+!.env.example
 
 # IDE
 .vscode/

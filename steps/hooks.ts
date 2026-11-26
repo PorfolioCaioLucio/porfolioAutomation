@@ -4,16 +4,22 @@ import { LoginPage } from '../pages/LoginPage';
 import { ProductPage } from '../pages/productPage';
 import { ShoppingCartPage } from '../pages/shoppingCartPage';
 import { CustomWorld } from '../utils/types';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 let browser: Browser;
 let context: BrowserContext;
 
-BeforeAll(async function () {
-  console.log(' Init browser for BDD tests...');
-  browser = await chromium.launch({ 
+BeforeAll({ timeout: 30000 }, async function () {
+  console.log('Init browser for BDD tests...');
+
+  browser = await chromium.launch({
     headless: false,
     slowMo: 1000
   });
+
+  console.log('Browser initialized successfully!');
 });
 
 Before(async function () {
@@ -36,7 +42,7 @@ const page = await context.newPage();
 });
 
 After(async function (scenario) {
-  if (scenario.result?.status === Status.FAILED) {
+  if (scenario.result?.status === Status.FAILED && this.page) {
     const screenshot = await this.page.screenshot({ 
       path: `temp/screenshots/${scenario.pickle.name}-${Date.now()}.png`,
       fullPage: true
